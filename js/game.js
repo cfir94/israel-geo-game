@@ -361,7 +361,7 @@ MODES.push({ id: 'history', name: 'ידיעת המדינה', icon: '🎖️', co
 MODES.push({ id: 'periods', name: 'ציר הזמן', icon: '📜', color: '#c9925a', tag: 'מהברונזה ועד המדינה',
   desc: 'שש-עשרה תקופות, מהברונזה והברזל ועד המנדט והמדינה: הסדר הכרונולוגי, מי כבש את מי, ומי בנה מה.' });
 MODES.push({ id: 'topics', name: 'נושאים במבחן', icon: '📝', color: '#e08a4a', tag: 'שלב לכל נושא שכיח בחלק ב׳',
-  desc: 'הנושאים שחוזרים בשאלות חלק ב׳ של מבחן הרישוי: דתות ועדות, גאולוגיה, מים, אקולוגיה, התיישבות, תקופות קדומות, תנ״ך וארכיאולוגיה, אדם ומדבר והתיישבות יהודית. בכל שלב – האתרים מסיורי הקורס שמתאימים לנושא: איפה הם, ובאיזה חבל ארץ.' });
+  desc: 'הנושאים שחוזרים בשאלות חלק ב׳ של מבחן הרישוי: דתות ועדות, גאולוגיה, מים, אקולוגיה, התיישבות, תקופות קדומות, תנ״ך וארכיאולוגיה, אדם ומדבר והתיישבות יהודית. בכל שלב – האתרים מסיורי הקורס שמתאימים לנושא: מקמו אותם על המפה.' });
 const MODE_BY_ID = Object.fromEntries(MODES.map(m => [m.id, m]));
 
 /* מצבים שמחולקים לרמות קושי לפי האתרים */
@@ -1039,29 +1039,17 @@ function buildQuestionsRaw(mode, level, diff = 1) {
     return pathSlice(mode, level);
   }
 
-  /* נושאים במבחן: לכל אתר של הנושא – איפה הוא, ובאיזה חבל ארץ. */
+  /* נושאים במבחן: נקודת מיקום אחת לכל אתר שנבחר. */
   if (mode === 'topics') {
     const t = EXAM_TOPICS[level - 1] || EXAM_TOPICS[0];
-    const qs = [];
-    t.sites.forEach(s => {
-      qs.push({
-        kind: 'mapPoint', showMap: true, site: s, time: 25,
-        kicker: t.emoji + ' ' + t.title + ' · מקמו על המפה',
-        text: s.n, sub: CATEGORIES[s.c].icon + ' ' + CATEGORIES[s.c].name,
-        target: { lat: s.lat, lon: s.lon },
-        hint: { text: 'האזור: ' + REGION_BY_ID[s.r].name, region: s.r },
-        explain: s.f
-      });
-      qs.push({
-        kind: 'mapRegion', showMap: true, mapMode: 'regions', site: s, time: 20,
-        kicker: t.emoji + ' ' + t.title + ' · באיזה חבל ארץ?',
-        text: s.n, sub: 'לחצו על האזור הנכון במפה',
-        targetRegion: s.r,
-        hint: { text: REGION_BY_ID[s.r].desc },
-        explain: s.n + ' – ' + REGION_BY_ID[s.r].name + '. ' + s.f
-      });
-    });
-    return shuffle(qs, rnd).slice(0, 10);
+    return shuffle(t.sites, rnd).slice(0, 10).map(s => ({
+      kind: 'mapPoint', showMap: true, site: s, time: 25,
+      kicker: t.emoji + ' ' + t.title + ' · איפה זה?',
+      text: s.n, sub: CATEGORIES[s.c].icon + ' ' + CATEGORIES[s.c].name,
+      target: { lat: s.lat, lon: s.lon },
+      hint: { text: 'האזור: ' + REGION_BY_ID[s.r].name, region: s.r },
+      explain: s.f
+    }));
   }
 
   if (mode === 'unesco') {
