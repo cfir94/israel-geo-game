@@ -3156,6 +3156,14 @@ function boot() {
   show('home');
   refreshClassCards();
   /* בכניסה הראשונה נפתח מסך הפתיחה: שם, אימייל, או כאורח */
+  /* קישור ישיר לשלב (?play=<מצב>&level=<מספר>), למשל לדף הנחיתה של moreyderech.com:
+     נכנסים ישר למשחק, בלי מסך הפתיחה. מצב לא מוכר נשאר בתפריט הרגיל. */
+  const q = new URLSearchParams(location.search);
+  const play = q.get('play');
+  if (play && MODES.some(m => m.id === play)) {
+    startGame(play, Math.max(1, parseInt(q.get('level'), 10) || 1));
+    return;
+  }
   setTimeout(maybeWelcome, 450);
 }
 /* עבודה בלי רשת. נרשם רק כשהדף מוגש מקובץ אמיתי – בגרסת
