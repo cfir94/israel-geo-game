@@ -1249,3 +1249,6 @@ p { margin: 0; }
 .level-btn.topic .num { font-size: 26px; }
 .level-btn .tname { overflow-wrap: anywhere; font-size: 12.5px; font-weight: 800; line-height: 1.2; text-align: center; }
 a.rv.topic-link { text-decoration: none; color: inherit; border: 1.5px solid var(--mc, #e08a4a); }
+
+/* the link to the site on the home screen (hidden inside the site's own iframe) */
+#site-link { display: block; text-align: center; text-decoration: none; border-style: solid; color: var(--txt); }

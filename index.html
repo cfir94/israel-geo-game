@@ -89,6 +89,11 @@
     <div class="home-extra" id="board-row" hidden>
       <button class="ghost-btn" id="btn-board">🏅 לוח הקבוצה</button>
     </div>
+    <!-- the way to the site, for whoever plays the game on its own (the app, a shared link);
+         hidden inside the site's own iframe (js/game.js) -->
+    <div class="home-extra" id="site-row">
+      <a class="ghost-btn" id="site-link" href="https://moreyderech.com/" target="_top">🧭 עוד עזרים, סיכומים ומבחנים באתר</a>
+    </div>
 
     <footer class="credit">נבנה עבור מורי דרך בישראל · <span id="site-count">0</span> אתרים · 13 אזורים</footer>
   </section>
@@ -305,8 +310,8 @@
           <input id="acc-name" type="text" autocomplete="nickname" placeholder="איך שיופיע בלוח הקבוצה"></label>
         <label class="fld"><span>אימייל</span>
           <input id="acc-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
-        <label class="fld"><span>כיתה / מחזור</span>
-          <input id="acc-class" type="text" autocomplete="off" placeholder="קמ״ד שרון 26-27"></label>
+        <label class="fld"><span>כיתה / מחזור <small>(לא חובה)</small></span>
+          <input id="acc-class" type="text" autocomplete="off" placeholder="לא חובה. למשל: קמ״ד שרון 26-27"></label>
         <label class="fld" id="fld-code" hidden><span>הקוד שקיבלתם במייל</span>
           <input id="acc-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" dir="ltr"></label>
         <p class="acc-err" id="acc-err"></p>
