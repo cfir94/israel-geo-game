@@ -266,6 +266,14 @@ const Cloud = (() => {
   }
 
   /* אירוע הישג לפיד. תווית מרשימה סגורה, בלי טקסט חופשי. */
+  /* Deletes the account for good, here and on the site (one account for both).
+     md_delete_my_account: moreh-derech supabase/migrations/20261209_01_delete_my_account.sql */
+  async function deleteAccount() {
+    if (!session) throw new Error('not signed in');
+    await rpc('md_delete_my_account');
+    saveSession(null);
+  }
+
   async function logEvent(kind, label, value) {
     if (!on() || !session || !session.class_code) return;
     try {
@@ -344,6 +352,6 @@ const Cloud = (() => {
     get enabled() { return on(); },
     loadSession, current, signUp, signIn, signOut, requestCode, verifyCode,
     pull, push, leaderboard, merge, ensureProfile,
-    classWeek, classFeed, classRoster, pushActivity, logEvent, setClass
+    classWeek, classFeed, classRoster, pushActivity, logEvent, setClass, deleteAccount
   };
 })();
