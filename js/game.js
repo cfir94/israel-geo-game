@@ -1031,7 +1031,7 @@ function buildQuestionsRaw(mode, level, diff = 1) {
       kicker: '🌋 חידון גיאולוגי', text: t.q, sub: '',
       options: shuffle([{ label: t.a, correct: true }, ...t.w.map(w => ({ label: w }))], rnd),
       hint: { text: 'חשבו על הסלע ועל מה שהוא עושה לנוף' },
-      explain: t.a
+      explain: t.x || t.a
     }));
   }
 
