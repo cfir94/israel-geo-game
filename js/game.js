@@ -2817,6 +2817,22 @@ function doSignOut() {
   toast('יצאת מהחשבון. ההתקדמות נשארה במכשיר');
 }
 
+async function doDeleteAccount() {
+  const me = Cloud.current();
+  if (!me) return;
+  const typed = prompt('מחיקת החשבון סופית: השם, המייל, ההתקדמות בענן והניקוד בטבלאות יימחקו, גם באתר אבן דרך.\nכדי לאשר, כתבו: למחוק');
+  if (typed === null) return;
+  if (typed.trim() !== 'למחוק') { toast('המחיקה בוטלה'); return; }
+  try {
+    await Cloud.deleteAccount();
+    updateAccountChip();
+    renderAccount();
+    toast('החשבון נמחק');
+  } catch (e) {
+    toast('המחיקה לא הצליחה. נסו שוב, או בקשו במייל דרך moreyderech.com/delete-account');
+  }
+}
+
 /* ------------------------------------------ לוח הקבוצה ---- */
 let boardTab = 'week';
 async function openBoard() {
@@ -3057,6 +3073,7 @@ function bind() {
   $('#acc-submit').onclick = submitAccount;
   $('#acc-code').addEventListener('keydown', e => { if (e.key === 'Enter') submitAccount(); });
   $('#acc-signout').onclick = doSignOut;
+  $('#acc-delete').onclick = doDeleteAccount;
   $('#acc-board').onclick = () => { $('#account').classList.remove('on'); openBoard(); };
   $('#btn-board').onclick = () => { SFX.tap(); openBoard(); };
   $('#board-refresh').onclick = () => { SFX.tap(); openBoard(); };

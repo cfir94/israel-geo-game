@@ -11,7 +11,7 @@
    ============================================================= */
 
 /* מעלים את המספר בכל שינוי ברשימה, אחרת מטמון ישן שורד את העדכון */
-const VERSION = 'geo-game-v15';
+const VERSION = 'geo-game-v16';
 const ASSETS = [
   './',
   './index.html',
@@ -36,6 +36,8 @@ const ASSETS = [
   './js/map.js',
   './js/game.js',
   './assets/icon.png',
+  './assets/icon-192.png',
+  './assets/icon-maskable.png',
   './assets/topo.webp'
 ];
 

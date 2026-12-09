@@ -11,10 +11,24 @@
   "description": "אימון ידיעת הארץ למורי דרך: אתרים, גיאולוגיה, חבלי ארץ, דרכים היסטוריות, נחלים וגבולות.",
   "icons": [
     {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "assets/icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "./",
+  "scope": "./"
 }
