@@ -36,7 +36,6 @@ const pick = (arr, rnd) => arr[Math.floor(rnd() * arr.length)];
 /* שם היסטורי – שינוי המפתח ימחק את ההתקדמות של כל מי שכבר שיחק */
 const KEY = 'israel-geo-game-v1';
 /* ברירת המחדל בשדה הכיתה – חוסכת הקלדה למחזור הנוכחי */
-const DEFAULT_CLASS = 'קמ"ד שרון 26-27';
 const DEFAULT_SAVE = {
   coins: 120, xp: 0, stars: {}, best: {},
   sound: 1, haptic: 1, labels: 1, guideQ: 1, theme: 'auto', topo: 'auto', relief: 1, contours: 1,
@@ -210,10 +209,8 @@ async function cloudSyncIn() {
   setSync('busy');
   try {
     const remote = await Cloud.pull();
-    /* מי שנרשם לפני שהיה שדה כיתה נשאר בלי אחת, ולכן מחוץ ללוח.
-       מצרפים אותו לכיתת ברירת המחדל בכניסה הבאה, בלי שיצטרך לעשות
-       דבר. מי שבחר כיתה אחרת לא נגעים בו. */
-    if (!Cloud.current().class_code) await Cloud.setClass(DEFAULT_CLASS);
+    /* אין יותר כיתת ברירת מחדל: המשחק פתוח לכולם (גם כאפליקציה), וזר
+       שהיה מצורף אוטומטית לכיתה היה מופיע בלוח שלה. מי שבחר כיתה נשאר בה. */
     if (remote) SAVE = Cloud.merge(SAVE, remote);
     Store.set(JSON.stringify(SAVE));
     await Cloud.push(SAVE, cloudStats());
@@ -2619,7 +2616,7 @@ function openAccount(welcome) {
   renderAccount();
   const me = Cloud.enabled && Cloud.current();
   const cf = $('#acc-class');
-  if (cf && !cf.value) cf.value = (me && me.class_code) || DEFAULT_CLASS;
+  if (cf && !cf.value) cf.value = (me && me.class_code) || '';
   /* מצב "ברוכים הבאים": כותרת פתיחה, בלי כפתור סגירה שמבלבל */
   $('#acc-hero').hidden = !welcome;
   $('#acc-title').hidden = !!welcome;
@@ -3176,3 +3173,11 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
+
+/* inside the site's own iframe the link back to the site is redundant */
+(function () {
+  let embedded = true;
+  try { embedded = window.self !== window.top; } catch (e) { embedded = true; }
+  const row = document.getElementById('site-row');
+  if (row && embedded) row.hidden = true;
+})();
